@@ -1,0 +1,79 @@
+Section 4 ESP32 workshop setup  -  READ THIS FIRST
+==================================================
+
+What this does: into an ASCII-safe C:\dev, it installs Python 3.12 + git, clones ONE
+"grand repo" that holds both assignments, makes a virtual-env (named venv) inside each
+assignment with the right pinned packages, installs the USB-serial driver so your board
+shows up as a COM port, and pre-downloads the ESP32 build toolchain + does a test compile.
+Nothing on your existing machine is touched.
+
+  grand repo
+   ├─ pi_cake\    capybara pi-judge        (1 board)
+   └─ fractal\    dual-core fractal demo   (1 board, pygame)
+
+It does NOT install a host C++ compiler (g++/cmake) - the ESP32 build uses PlatformIO's
+own compiler, so you don't need one.
+
+HOW TO RUN
+----------
+1. Plug in your ESP32 board first (so the driver step can confirm the COM port).
+2. Extract this whole folder (run.bat + setup.ps1 must stay together), then double-click run.bat.
+3. A blue "Windows protected your PC" box may appear -> "More info" -> "Run anyway".
+   Expect this ONCE per download. It is normal.
+4. Click "Yes" on the ONE UAC prompt - that installs the USB-serial driver.
+5. Wait. The first ESP32 build downloads the toolchain (a few hundred MB) - the slow part, once.
+6. When it finishes, CLOSE the terminal and OPEN A NEW ONE. This refreshes PATH and is the
+   #1 reason things look "broken" when they actually worked.
+
+USEFUL FLAGS (run from a terminal instead of double-clicking)
+-------------------------------------------------------------
+   run.bat -GrandRepoUrl https://github.com/<your-org>/<grand-repo>.git   (your cohort's repo)
+   run.bat -SkipDrivers        skip the driver step (already installed)
+   run.bat -SkipClone          don't clone/pull (you already have the repo at C:\dev)
+   run.bat -PatchRenderPort     set fractal\render.py's default port to the detected COM port
+
+A browser sign-in may pop up once (Git signing you in to GitHub) for private repos.
+
+WHAT TO DO AFTER SETUP
+----------------------
+The script prints a "NEXT STEPS" block with your real COM port filled in. Summary:
+
+  pi_cake  (capybara judge):
+    cd C:\dev\<grand-repo>\pi_cake
+    .\venv\Scripts\Activate.ps1
+    edit the TODO in implementation\pi1\src\pi1.cpp (and pi2, pi3)
+    python capybara_judge.py            (--show-diff shows wrong-answer diffs)
+
+  fractal  (dual-core renderer, ONE board):
+    cd C:\dev\<grand-repo>\fractal
+    .\venv\Scripts\Activate.ps1
+    pio run -t upload --upload-port <COMx>      (flash the firmware)
+    python render.py --port <COMx>              (open the render window)
+    experiment: change the knob block at the TOP of src\main.cpp (e.g. ASSIGN_MODE) and re-flash.
+
+IF SOMETHING FAILS
+------------------
+Read the SUMMARY table at the end ([PASS]/[FAIL]/[WARN] per step), then the green line:
+
+   >>> FULL LOG: C:\dev\codpy-setup-logs\setup_<date-time>.log
+
+Show or screenshot that file to a TA. You can safely run run.bat again as many times as you
+like (it verifies first and only fixes what's missing).
+
+Common gotchas:
+  - "No ESP32 Detected" / no COM port -> the USB-serial driver didn't install, or the board is
+    unplugged. Re-run; click Yes on the UAC prompt. CH340 boards may need the driver staged under
+    .\drivers\ (ask your TA) if the auto-download can't reach WCH.
+  - Anything "looks broken" right after setup -> close the terminal and open a new one.
+
+FOR THE TA  (one-time, before handing this out)
+-----------------------------------------------
+  - Push the grand repo (pi_cake/ + fractal/ + README.md) to GitHub, then set its URL as the
+    default -GrandRepoUrl at the top of setup.ps1 (or always pass -GrandRepoUrl).
+  - Distribute this folder as a single ZIP (run.bat needs setup.ps1 beside it; drivers\ is
+    optional for offline CH340). Attendees: download zip -> extract -> double-click run.bat.
+  - CH340 (WCH) has no stable direct download URL. For reliable OFFLINE installs, drop the
+    CH341SER driver files (.inf/.sys/.cat) into .\drivers\ ; the script installs any *.inf it
+    finds there via pnputil before trying any download. CP210x is auto-downloaded from Silicon Labs.
+  - requirements-*.txt here are human-reference mirrors of each subdir's requirements.txt in the
+    grand repo (the authoritative source the script installs from).

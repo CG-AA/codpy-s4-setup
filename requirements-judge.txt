@@ -1,0 +1,5 @@
+# Capybara pi-judge (pi_cake) - pinned deps (mirror of pi_cake/requirements.txt).
+# Python >= 3.10 (esptool 5.3.0 needs >=3.10).
+platformio==6.1.19
+esptool==5.3.0
+pyserial==3.5

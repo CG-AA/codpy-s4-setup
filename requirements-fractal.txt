@@ -1,0 +1,5 @@
+# Fractal renderer - pinned deps (mirror of fractal/requirements.txt in the grand repo).
+# Python >= 3.10. No esptool: the fractal has no MAC probe.
+platformio==6.1.19
+pyserial==3.5
+pygame==2.6.1
