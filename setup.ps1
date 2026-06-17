@@ -620,15 +620,18 @@ finally {
     Write-Host ("Detected ESP32 COM port(s): {0}" -f $ports) -ForegroundColor White
     Write-Host ''
     $com1 = if ($ser.Count -ge 1) { $ser[0].Com } else { 'COMx' }
+    Write-Host 'Tip: activate the venv in CMD, not PowerShell (PowerShell blocks venv activation).' -ForegroundColor DarkGray
+    Write-Host '     open a CMD window in a folder = right-click it -> Open in Terminal -> type: cmd' -ForegroundColor DarkGray
+    Write-Host ''
     Write-Host '[ pi_cake  -  capybara judge ]' -ForegroundColor Cyan
-    Write-Host "  1. cd $JudgeDir" -ForegroundColor Gray
-    Write-Host '  2. .\venv\Scripts\Activate.ps1' -ForegroundColor Gray
+    Write-Host "  1. open a CMD window in:  $JudgeDir" -ForegroundColor Gray
+    Write-Host '  2. venv\Scripts\activate.bat' -ForegroundColor Gray
     Write-Host '  3. edit the TODO in implementation\pi1\src\pi1.cpp (and pi2, pi3)' -ForegroundColor Gray
     Write-Host '  4. python capybara_judge.py        (add --show-diff for wrong-answer diffs)' -ForegroundColor Gray
     Write-Host ''
     Write-Host '[ fractal  -  dual-core renderer ]  (needs ONE ESP32 board)' -ForegroundColor Cyan
-    Write-Host "  1. cd $FractalDir" -ForegroundColor Gray
-    Write-Host '  2. .\venv\Scripts\Activate.ps1' -ForegroundColor Gray
+    Write-Host "  1. open a CMD window in:  $FractalDir" -ForegroundColor Gray
+    Write-Host '  2. venv\Scripts\activate.bat' -ForegroundColor Gray
     Write-Host ("  3. pio run -t upload --upload-port {0}        (flash the firmware)" -f $com1) -ForegroundColor Gray
     Write-Host ("  4. python render.py --port {0}                (open the render window)" -f $com1) -ForegroundColor Gray
     Write-Host '  5. experiment: edit the knob block at the top of src\main.cpp (e.g. ASSIGN_MODE), re-flash' -ForegroundColor Gray
