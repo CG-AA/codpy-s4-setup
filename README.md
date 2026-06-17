@@ -13,6 +13,11 @@ messy) Windows machine and clones the grand repo
 
 See [`READ-ME-FIRST.txt`](./READ-ME-FIRST.txt) for the full guide and what to do next.
 
+> **"running scripts is disabled on this system"?** Use `run.bat` (not `setup.ps1` directly).
+> It launches PowerShell with `-ExecutionPolicy Bypass`, and if Group Policy blocks even that,
+> it auto-falls back to piping the script via stdin (which execution policy can't block). No
+> admin or policy change needed.
+
 ## What it installs (into `C:\dev`)
 - uv → **Python 3.12** (esptool 5.3.0 needs ≥3.10), git
 - clones the grand repo; a `venv` per assignment with pinned deps

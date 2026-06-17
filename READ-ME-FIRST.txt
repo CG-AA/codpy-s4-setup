@@ -25,6 +25,24 @@ HOW TO RUN
 6. When it finishes, CLOSE the terminal and OPEN A NEW ONE. This refreshes PATH and is the
    #1 reason things look "broken" when they actually worked.
 
+IF YOU SEE "running scripts is disabled on this system"
+-------------------------------------------------------
+That's PowerShell's execution policy blocking .ps1 files. You do NOT need admin or to change
+any policy - just use run.bat, and do NOT run setup.ps1 directly:
+  - run.bat launches PowerShell with -ExecutionPolicy Bypass (a .bat is allowed to, even when
+    .ps1 files are blocked).
+  - If Group Policy locks the machine down so even Bypass is ignored, run.bat automatically
+    retries by piping the script through stdin, which execution policy does NOT block.
+
+If you really must run it by hand, any of these work:
+  - powershell -NoProfile -ExecutionPolicy Bypass -File setup.ps1
+  - (no admin, persistent)  Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+  - downloaded + blocked?  right-click the ZIP -> Properties -> Unblock BEFORE extracting
+       (or:  type setup.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -)
+
+Only if even that fails (Constrained Language Mode / AppLocker / WDAC on a corporate-managed
+laptop) do you need IT to relax the policy.
+
 USEFUL FLAGS (run from a terminal instead of double-clicking)
 -------------------------------------------------------------
    run.bat -GrandRepoUrl https://github.com/<your-org>/<grand-repo>.git   (your cohort's repo)
